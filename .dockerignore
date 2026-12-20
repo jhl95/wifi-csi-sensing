@@ -1,0 +1,8 @@
+# Only the cloud runtime files are needed in the image.
+**
+!cloud/
+!cloud/Dockerfile
+!cloud/requirements.txt
+!cloud/csi_packet.py
+!cloud/ingest.py
+!cloud/state_update.py

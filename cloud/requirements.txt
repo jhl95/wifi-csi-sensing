@@ -1,0 +1,2 @@
+numpy>=1.26,<3
+google-cloud-storage>=2.18,<4

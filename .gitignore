@@ -1,0 +1,39 @@
+# Build and local settings
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.vscode/
+build/
+managed_components/
+sdkconfig
+sdkconfig.*
+!sdkconfig.defaults
+*.elf
+*.map
+
+# Credentials
+secrets/
+.env
+.env.*
+*.pem
+*.key
+*.secret
+*credentials*.json
+*service-account*.json
+*device-keys*.json
+
+# Measurements and research files
+data/
+local/
+logs/
+captures/
+*.log
+*.log.*
+*.bin
+*.csv
+*.npz
+*.npy
+*.pkl
+*.zip
+*.pdf

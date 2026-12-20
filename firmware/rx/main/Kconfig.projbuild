@@ -1,0 +1,36 @@
+menu "CSI receiver"
+    config CSI_COUNTRY
+        string "Wi-Fi country code (01 = world safe)"
+        default "01"
+        help
+            Set the country where the boards are used, on both TX and RX.
+
+    config CSI_TX_MAC
+        string "Transmitter STA MAC"
+        default ""
+    config CSI_PROV_POP
+        string "Private BLE Security1 proof of possession"
+        default ""
+    config CSI_REPROVISION_ON_TIMEOUT
+        bool "Allow BLE reprovisioning after startup connection failure"
+        default n
+        help
+            Opt in to clearing stored Wi-Fi credentials after a 30-second startup timeout.
+    config CSI_SERIAL_CAPTURE
+        bool "Standalone CSI capture on serial console"
+        default n
+    config CSI_CAPTURE_CHANNEL
+        int "Standalone capture channel"
+        depends on CSI_SERIAL_CAPTURE
+        range 1 13
+        default 6
+    config CSI_DEVICE_ID
+        string "Device ID"
+        default "rx1"
+    config CSI_DEVICE_KEY
+        string "Private HTTPS device key"
+        default ""
+    config CSI_UPLOAD_URL
+        string "HTTPS ingest URL"
+        default ""
+endmenu
