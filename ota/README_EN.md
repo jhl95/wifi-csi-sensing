@@ -22,13 +22,10 @@ sequenceDiagram
     OTA->>DB: Check assignment, read image and log transfer start
     DB-->>OTA: Stored firmware image
     OTA-->>RX: Stream the image over HTTPS
-    par Server
-        OTA->>DB: Record transfer end time and bytes sent
-    and Receiver
-        Note over RX: Write to the inactive OTA slot as data arrives
-        Note over RX: Validate the image, select the boot slot and reboot
-        Note over RX: Run first-boot checks and confirm the new version
-    end
+    Note over RX: Write to the inactive OTA slot as data arrives
+    OTA->>DB: Record transfer end time and bytes sent
+    Note over RX: After receiving the image, validate it, select the boot slot and reboot
+    Note over RX: Run first-boot checks and confirm the new version
 
     RX->>OTA: POST /ota/v1/result after IP and clock checks
     OTA->>DB: Look up rollout state and versions

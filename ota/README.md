@@ -22,13 +22,10 @@ sequenceDiagram
     OTA->>DB: 割り当てを確認し、イメージを取得して転送開始を記録
     DB-->>OTA: 保存済みのファームウェアイメージ
     OTA-->>RX: HTTPSでイメージを送信
-    par サーバー側
-        OTA->>DB: 転送終了時刻と送信バイト数を記録
-    and 受信機側
-        Note over RX: 受信しながら未使用のOTAスロットに書き込む
-        Note over RX: イメージ検証、起動スロット切り替え、再起動
-        Note over RX: 初回起動診断を経て新バージョンを確定
-    end
+    Note over RX: 受信しながら未使用のOTAスロットに書き込む
+    OTA->>DB: 転送終了時刻と送信バイト数を記録
+    Note over RX: 受信完了後にイメージを検証し、起動スロットを切り替えて再起動
+    Note over RX: 初回起動診断を経て新バージョンを確定
 
     RX->>OTA: IP取得と時刻確認後に POST /ota/v1/result
     OTA->>DB: 配布状態とバージョンを照会
