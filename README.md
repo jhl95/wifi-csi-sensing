@@ -4,7 +4,13 @@ Wi-Fiのチャネル状態情報（CSI）を用いた非接触行動認識の研
 
 **研究・開発ポートフォリオ** [leejeongheon-engineering.jhl1346.workers.dev](https://leejeongheon-engineering.jhl1346.workers.dev/)
 
-[トラブルシューティング](docs/troubleshooting.md) | [WAN障害試験](lab/csi-gateway/README.md) | [FAR-RC](far_rc/README.md) | [後続開発](#後続開発) | [English](README_EN.md)
+[トラブルシューティング](docs/troubleshooting.md) | [FAR-RC](far_rc/README.md) | [English](README_EN.md)
+
+## 実装と検証
+
+1. [CSIの計測と保存](#csiの収集)では、ESP32-S3で計測したCSIを332バイトのレコードにまとめ、HTTPSで送信してCloud Storageに保存する。
+2. [WAN障害試験](lab/csi-gateway/README.md)では、LinuxゲートウェイでWAN復旧後の再送とOSPFによる経路切替を検証した。
+3. [受信機のWi-Fi OTA](ota/README.md)では、受信機3台で順次配布と並行配布を比較した。計測用ファームウェアの設定を保つため、専用のパーティション構成と初回起動診断を備えたOTA用受信機は `ota/` で分けてビルドする。
 
 ## CSIの収集
 

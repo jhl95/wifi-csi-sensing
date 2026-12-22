@@ -4,7 +4,13 @@ I worked on non-contact human activity recognition using Wi-Fi channel state inf
 
 **Engineering portfolio** [leejeongheon-engineering.jhl1346.workers.dev](https://leejeongheon-engineering.jhl1346.workers.dev/)
 
-[Troubleshooting](docs/troubleshooting_EN.md) | [WAN lab](lab/csi-gateway/README_EN.md) | [FAR-RC](far_rc/README_EN.md) | [Follow-up development](#follow-up-development) | [日本語](README.md)
+[Troubleshooting](docs/troubleshooting_EN.md) | [FAR-RC](far_rc/README_EN.md) | [日本語](README.md)
+
+## Implementation and testing
+
+1. The [CSI collection and storage pipeline](#csi-collection) packs measurements from an ESP32-S3 into 332-byte records, sends them over HTTPS and stores them in Cloud Storage.
+2. The [WAN failure tests](lab/csi-gateway/README_EN.md) cover retransmission after WAN recovery and OSPF route failover on a Linux gateway.
+3. The [Wi-Fi OTA trial](ota/README_EN.md) compared sequential and concurrent updates on three receivers. The OTA receiver is built separately in `ota/` with its own partition layout and first-boot checks to preserve the original capture firmware configuration.
 
 ## CSI collection
 
