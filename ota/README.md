@@ -4,13 +4,37 @@
 
 [English](README_EN.md) | [再現手順](docs/reproduce.md) | [トラブルシューティング](docs/troubleshooting.md)
 
+配布前に `release` でファームウェアイメージをSQLiteに保存し、`deploy` で配布対象と配布方式を登録する。以下は受信機1台の更新が成功したときの流れである。
+
 ```mermaid
-flowchart LR
-    tx["TX ESP32-S3"] -->|"ESP-NOW プローブ"| rx1["RX1"]
-    rx1 -->|"HTTPS"| server["OTAサーバー"]
-    rx2["RX2"] -->|"HTTPS"| server
-    rx3["RX3"] -->|"HTTPS"| server
-    server --> db[("SQLite")]
+sequenceDiagram
+    participant RX as ESP32-S3受信機
+    participant OTA as OTAサーバー
+    participant DB as SQLite
+
+    RX->>OTA: POST /ota/v1/check（稼働バージョン）
+    OTA->>DB: 機器状態を更新し、配布情報を照会
+    DB-->>OTA: 対象バージョンと配布状態
+    OTA->>DB: 配布可能な機器を offered に更新
+    OTA-->>RX: 配布IDと対象バージョン
+
+    RX->>OTA: GET /ota/v1/image/{rollout_id}
+    OTA->>DB: 割り当てを確認し、イメージを取得して転送開始を記録
+    DB-->>OTA: 保存済みのファームウェアイメージ
+    OTA-->>RX: HTTPSでイメージを送信
+    par サーバー側
+        OTA->>DB: 転送終了時刻と送信バイト数を記録
+    and 受信機側
+        Note over RX: 受信しながら未使用のOTAスロットに書き込む
+        Note over RX: イメージ検証、起動スロット切り替え、再起動
+        Note over RX: 初回起動診断を経て新バージョンを確定
+    end
+
+    RX->>OTA: IP取得と時刻確認後に POST /ota/v1/result
+    OTA->>DB: 配布状態とバージョンを照会
+    DB-->>OTA: 配布状態と割り当て済みバージョン
+    OTA->>DB: 受信した結果を検証し、結果と稼働バージョンを保存
+    OTA-->>RX: HTTP 200（accepted=true）
 ```
 
 各RXはWi-Fi経由で配布を確認し、空いているOTAスロットにイメージを書き込む。新しい版の初回起動ではCSIの初期化とPCSIエンコーダを確認する。RX1ではTXから届いたプローブのCSIが実際に1件以上記録されることも確定条件にした。サーバーには機器ID、稼働バージョン、結果と確認時刻を記録する。各機の設定・認証鍵は機器別NVSに置き、同じイメージを3台に配布した。
