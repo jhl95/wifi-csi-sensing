@@ -4,7 +4,7 @@ Wi-Fiのチャネル状態情報（CSI）を用いた非接触行動認識の研
 
 **研究・開発ポートフォリオ** [leejeongheon-engineering.jhl1346.workers.dev](https://leejeongheon-engineering.jhl1346.workers.dev/)
 
-[トラブルシューティング](docs/troubleshooting.md) | [WAN障害試験](lab/csi-gateway/README.md) | [FAR-RC](far_rc/README.md) | [English](README_EN.md)
+[トラブルシューティング](docs/troubleshooting.md) | [WAN障害試験](lab/csi-gateway/README.md) | [FAR-RC](far_rc/README.md) | [後続開発](#後続開発) | [English](README_EN.md)
 
 ## CSIの収集
 
@@ -70,6 +70,10 @@ Linuxネットワーク名前空間を使った再生試験では、単一WANの
 TX 1台とRX 3台を用いた論文の実験では、一般室内（E1）で93.83%、防音室（E2）で96.00%の分類精度を得た。E2の参加者3名はE1にも参加している。[FAR-RCのコードと評価条件](far_rc/README.md)にモデル構成と実験結果をまとめた。
 
 本リポジトリのTX/RX各1台の実機試験では、CSIの収集、転送、保存、状態更新を確認している。
+
+## 後続開発
+
+[ESP32-S3受信機のWi-Fi OTA](ota/README.md)では、受信機3台に同じファームウェアをHTTPSで配布した。順次・並行の両方で全台が更新を確定し、全台の確定までの時間をそれぞれ71.950秒、40.551秒と計測した。受信機1台では更新後のCSI収集再開も確認した。
 
 ## ソースコード
 

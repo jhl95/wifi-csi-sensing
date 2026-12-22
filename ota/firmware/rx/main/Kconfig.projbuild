@@ -1,0 +1,21 @@
+menu "CSI receiver"
+    config CSI_COUNTRY
+        string "Wi-Fi country code (01 = world safe)"
+        default "01"
+        help
+            Set the country where the boards are used, on both TX and RX.
+
+    config CSI_SERIAL_CAPTURE
+        bool "Standalone CSI capture on serial console"
+        default n
+    config CSI_CAPTURE_CHANNEL
+        int "Standalone capture channel"
+        depends on CSI_SERIAL_CAPTURE
+        range 1 13
+        default 6
+    config CSI_NTP_SERVER
+        string "SNTP server hostname"
+        default "pool.ntp.org"
+        help
+            Use a local time server when the test network has no WAN access.
+endmenu

@@ -4,7 +4,7 @@ I worked on non-contact human activity recognition using Wi-Fi channel state inf
 
 **Engineering portfolio** [leejeongheon-engineering.jhl1346.workers.dev](https://leejeongheon-engineering.jhl1346.workers.dev/)
 
-[Troubleshooting](docs/troubleshooting_EN.md) | [WAN lab](lab/csi-gateway/README_EN.md) | [FAR-RC](far_rc/README_EN.md) | [日本語](README.md)
+[Troubleshooting](docs/troubleshooting_EN.md) | [WAN lab](lab/csi-gateway/README_EN.md) | [FAR-RC](far_rc/README_EN.md) | [Follow-up development](#follow-up-development) | [日本語](README.md)
 
 ## CSI collection
 
@@ -70,6 +70,10 @@ Separate Linux network namespace trials replayed captured CSI to measure retries
 The research paper's experiments using one TX and three RX devices achieved classification accuracies of 93.83% in a regular indoor environment (E1) and 96.00% in a soundproof room (E2). The three E2 participants also took part in E1. See [FAR-RC code and evaluation conditions](far_rc/README_EN.md) for the model and experimental results.
 
 The hardware tests in this repository use one TX and one RX to verify CSI collection, transfer, storage and status updates.
+
+## Follow-up development
+
+[Wi-Fi OTA for ESP32-S3 receivers](ota/README_EN.md) sends the same firmware over HTTPS to three receivers. All three confirmed the update in both runs, taking 71.950 s with sequential distribution and 40.551 s with concurrent distribution. One receiver also resumed CSI capture after the update.
 
 ## Source code
 

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+set(PROJECT_VER "1.0.0" CACHE STRING "RX firmware release version")
+option(CSI_CAPTURE_RATE "Log the measured receive rate once per statistics interval" OFF)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(csi_rx)
