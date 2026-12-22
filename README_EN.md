@@ -8,12 +8,13 @@ I worked on non-contact human activity recognition using Wi-Fi channel state inf
 
 ```mermaid
 flowchart TD
-    TX["ESP32-S3 TX"] -->|"ESP-NOW probes"| RX["ESP32-S3 RX<br/>CSI capture and 332-byte encoding"]
-    RX -->|"Direct HTTPS upload"| RUN["Cloud Run<br/>Authenticate, validate and store"]
-    RX -->|"WAN failure trial"| GW["Linux gateway<br/>Queue in SQLite and retry"]
-    GW -->|"Forward over HTTPS"| RUN
-    RUN --> GCS["Cloud Storage<br/>Store CSI batches"]
-    GCS -->|"Eventarc and status update service"| DB["Firebase<br/>Update collection status"]
+    TX["ESP32-S3 TX"] -->|"ESP-NOW"| RX["ESP32-S3 RX"]
+    RX -->|"HTTPS"| RUN["Cloud Run"]
+    RX -->|"WAN trial"| GW["Linux gateway"]
+    GW -->|"HTTPS relay"| RUN
+    RUN --> GCS["Cloud Storage"]
+    GCS -->|"Eventarc"| STATE["Status service"]
+    STATE --> DB["Firebase"]
 ```
 
 ## Implementation and testing

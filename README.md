@@ -8,12 +8,13 @@ Wi-Fiのチャネル状態情報（CSI）を用いた非接触行動認識の研
 
 ```mermaid
 flowchart TD
-    TX["ESP32-S3 TX"] -->|"ESP-NOW プローブ"| RX["ESP32-S3 RX<br/>CSI計測・332 Bレコード化"]
-    RX -->|"HTTPSで直接送信"| RUN["Cloud Run<br/>認証・検証・保存"]
-    RX -->|"WAN障害試験"| GW["Linuxゲートウェイ<br/>SQLiteに保存・再送"]
+    TX["ESP32-S3 TX"] -->|"ESP-NOW"| RX["ESP32-S3 RX"]
+    RX -->|"HTTPS"| RUN["Cloud Run"]
+    RX -->|"WAN試験"| GW["Linux GW"]
     GW -->|"HTTPSで中継"| RUN
-    RUN --> GCS["Cloud Storage<br/>CSIバッチを保存"]
-    GCS -->|"Eventarc・状態更新サービス"| DB["Firebase<br/>収集状態を更新"]
+    RUN --> GCS["Cloud Storage"]
+    GCS -->|"Eventarc"| STATE["状態更新"]
+    STATE --> DB["Firebase"]
 ```
 
 ## 実装と検証
