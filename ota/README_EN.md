@@ -12,13 +12,13 @@ sequenceDiagram
     participant OTA as OTA server
     participant DB as SQLite
 
-    RX->>OTA: POST /ota/v1/check (running version)
+    RX->>OTA: Check for an update
     OTA->>DB: Update device status and look up assignment
     DB-->>OTA: Target version and rollout state
     OTA->>DB: Mark the eligible receiver as offered
     OTA-->>RX: Rollout ID and target version
 
-    RX->>OTA: GET /ota/v1/image/{rollout_id}
+    RX->>OTA: Request the firmware image
     OTA->>DB: Check assignment, read image and log transfer start
     DB-->>OTA: Stored firmware image
     OTA-->>RX: Stream the image over HTTPS
@@ -27,14 +27,14 @@ sequenceDiagram
     Note over RX: After receiving the image, validate it, select the boot slot and reboot
     Note over RX: Run first-boot checks and confirm the new version
 
-    RX->>OTA: POST /ota/v1/result after IP and clock checks
+    RX->>OTA: Report the running version and update result
     OTA->>DB: Look up rollout state and versions
     DB-->>OTA: Rollout state and assigned versions
     OTA->>DB: Validate the report and save the outcome and running version
     OTA-->>RX: HTTP 200 (accepted=true)
 ```
 
-Each receiver checks for updates over Wi-Fi and writes the image to an inactive OTA slot. On first boot, it checks CSI initialization and the PCSI encoder. RX1 also has to encode a CSI record from an actual TX probe before accepting the new version. The server records the device ID, running version, update result and report time. Per-device settings and authentication keys stay in NVS, so all three receivers use the same image.
+Each receiver checks for updates over Wi-Fi and writes the image to an inactive OTA slot. On first boot, it checks CSI initialization and the PCSI encoder. RX1 also has to encode a CSI record from an actual TX probe before accepting the new version. Each receiver reports its result once it has an IP address and a valid clock. The server records the device ID, running version, update result and report time. Per-device settings and authentication keys stay in NVS, so all three receivers use the same image.
 
 ## Hardware results
 
