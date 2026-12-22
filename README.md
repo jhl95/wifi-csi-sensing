@@ -6,6 +6,16 @@ Wi-Fiのチャネル状態情報（CSI）を用いた非接触行動認識の研
 
 [トラブルシューティング](docs/troubleshooting.md) | [FAR-RC](far_rc/README.md) | [English](README_EN.md)
 
+```mermaid
+flowchart TD
+    TX["ESP32-S3 TX"] -->|"ESP-NOW プローブ"| RX["ESP32-S3 RX<br/>CSI計測・332 Bレコード化"]
+    RX -->|"HTTPSで直接送信"| RUN["Cloud Run<br/>認証・検証・保存"]
+    RX -->|"WAN障害試験"| GW["Linuxゲートウェイ<br/>SQLiteに保存・再送"]
+    GW -->|"HTTPSで中継"| RUN
+    RUN --> GCS["Cloud Storage<br/>CSIバッチを保存"]
+    GCS -->|"Eventarc・状態更新サービス"| DB["Firebase<br/>収集状態を更新"]
+```
+
 ## 実装と検証
 
 1. [CSIの計測と保存](#csiの収集)では、ESP32-S3で計測したCSIを332バイトのレコードにまとめ、HTTPSで送信してCloud Storageに保存する。
